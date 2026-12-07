@@ -64,9 +64,9 @@ export default function Home() {
   const sizeLabel = blend < 0.5 ? '250 ml' : '500 ml';
   const closeMenu = () => setMobileMenu(false);
   const active = editions[edition];
-  const crossfade = reducedMotion ? 1 : Math.max(0, Math.min(1, (scrollProgress - 0.64) / 0.04));
+  const crossfade = reducedMotion ? 1 : Math.max(0, Math.min(1, (scrollProgress - 0.62) / 0.06));
   const splashProgress = reducedMotion ? 1 : Math.max(0, Math.min(1, scrollProgress / 0.68));
-  const studioProgress = reducedMotion ? 1 : Math.max(0, Math.min(1, (scrollProgress - 0.64) / 0.36));
+  const studioProgress = reducedMotion ? 1 : Math.max(0, Math.min(1, (scrollProgress - 0.62) / 0.38));
 
   const layer = (depth: number, extraX = 0, extraY = 0) => {
     const mx = reducedMotion ? 0 : pointer.x * depth * 18;
@@ -166,9 +166,9 @@ export default function Home() {
             <span className="section-count">{chapter.count}</span>
             <h2>{chapter.title.split('\n')[0]}<br /><em>{chapter.emphasis}</em></h2>
             <p>{chapter.copy}</p>
-            <div className="scroll-step">
+            <div className="scroll-step" aria-label={`Story progress: ${chapter.progressLabel} to ${chapter.progressEnd}`}>
               <span>{chapter.progressLabel}</span>
-              <div><i style={{ transform: `scaleX(${Math.max(0.04, reducedMotion ? scrollProgress : local)})` }} /></div>
+              <div><i style={{ transform: `scaleY(${Math.max(0.04, local)})` }} /></div>
               <span>{chapter.progressEnd}</span>
             </div>
             <div className="chapter-pips" aria-hidden="true">
